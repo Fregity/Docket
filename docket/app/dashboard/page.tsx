@@ -10,7 +10,7 @@ import { DashboardAssignments } from "@/components/DashboardAssignments";
 import { DashboardInstallPrompt } from "@/components/DashboardInstallPrompt";
 import { PushNotificationSettings } from "@/components/PushNotificationSettings";
 import { DashboardOnboarding } from "@/components/DashboardOnboarding";
-import { Wordmark } from "../_components/Wordmark";
+import { Wordmark } from "../../components/Wordmark";
 
 export const dynamic = "force-dynamic";
 
