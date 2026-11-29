@@ -8,7 +8,6 @@ import { ShareClass } from "@/components/ShareClass";
 import { EditClassModal } from "@/components/EditClassModal";
 import { LeaveClassButton } from "@/components/LeaveClassButton";
 import { NavBar } from "@/components/NavBar";
-import { relativeDueLabel } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 

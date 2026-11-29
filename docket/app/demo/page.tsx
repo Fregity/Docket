@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoDashboard } from "@/components/DemoDashboard";
-import { Wordmark } from "../../components/Wordmark";
+import { Wordmark } from "@/components/Wordmark";
 
 export const metadata: Metadata = {
   title: "See how DueBird works",

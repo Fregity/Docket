@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Wordmark } from "../_components/Wordmark";
+import { Wordmark } from "@/components/Wordmark";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",

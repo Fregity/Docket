@@ -5,7 +5,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { safeRedirectPath } from "@/lib/safe-redirect";
-import { Wordmark } from "../../components/Wordmark";
+import { Wordmark } from "@/components/Wordmark";
 
 function LoginContent() {
   const router = useRouter();

@@ -4,7 +4,7 @@ import { useState, useTransition, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { joinClassByCode } from "@/lib/actions/classes";
-import { Wordmark } from "../../components/Wordmark";
+import { Wordmark } from "@/components/Wordmark";
 
 // 1. Separate the logic using useSearchParams into its own component
 function OnboardingContent() {
