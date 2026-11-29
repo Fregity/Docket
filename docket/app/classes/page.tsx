@@ -39,13 +39,13 @@ export default async function ClassesPage() {
         <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/onboarding?intent=join"
-            className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-2"
+            className="link-accent inline-flex min-h-11 items-center text-sm"
           >
             Join
           </Link>
           <Link
             href="/classes/new?returnTo=%2Fclasses"
-            className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-2"
+            className="link-accent inline-flex min-h-11 items-center text-sm"
           >
             + New
           </Link>

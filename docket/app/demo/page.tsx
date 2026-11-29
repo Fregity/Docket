@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoDashboard } from "@/components/DemoDashboard";
+import { Wordmark } from "../_components/Wordmark";
 
 export const metadata: Metadata = {
   title: "See how DueBird works",
@@ -15,18 +16,16 @@ export default function DemoPage() {
   return (
     <main className="min-h-screen flex flex-col px-5 py-8 sm:py-10 onboarding-page">
       <header className="w-full max-w-5xl mx-auto flex items-center justify-between">
-        <Link href="/" className="font-serif text-lg text-ink">
-          DueBird
-        </Link>
+        <Wordmark href="/" size="sm" />
 
-        <p className="text-xs text-muted">
+        <p className="text-xs font-bold text-muted">
           Step 2 of 3
         </p>
       </header>
 
       <div className="w-full max-w-5xl mx-auto mt-5">
-        <div className="h-1 rounded-full bg-wash overflow-hidden">
-          <div className="h-full w-2/3 rounded-full bg-ink onboarding-progress-fill" />
+        <div className="h-2 rounded-full bg-wash overflow-hidden">
+          <div className="h-full w-2/3 rounded-full bg-[rgb(var(--accent))] onboarding-progress-fill" />
         </div>
       </div>
 

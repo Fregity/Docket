@@ -54,8 +54,8 @@ export default async function SettingsPage() {
       </header>
 
       <main className="mx-auto flex max-w-md flex-col gap-4 px-5">
-        <section className="rounded-2xl border border-hairline bg-paper p-5">
-          <h2 className="mb-4 text-sm font-semibold text-ink">
+        <section className="panel">
+          <h2 className="mb-4 text-base text-ink">
             Account
           </h2>
 
@@ -77,28 +77,28 @@ export default async function SettingsPage() {
 
           <div className="mt-5 border-t border-hairline pt-4">
             <p className="label">Email address</p>
-            <p className="break-all text-sm font-medium text-ink">
+            <p className="break-all text-sm font-bold text-ink">
               {user.email}
             </p>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-hairline bg-paper p-5">
-          <h2 className="mb-4 text-sm font-semibold text-ink">
+        <section className="panel">
+          <h2 className="mb-4 text-base text-ink">
             Appearance
           </h2>
           <ThemeToggle />
         </section>
 
-        <section className="rounded-2xl border border-hairline bg-paper p-5">
+        <section className="panel">
           <PushNotificationSettings />
         </section>
 
         <InstallButton />
 
         {isAdmin && (
-          <section className="rounded-2xl border border-hairline bg-paper p-5">
-            <p className="text-sm font-semibold text-ink">
+          <section className="panel">
+            <p className="font-serif text-base text-ink">
               Administration
             </p>
             <p className="mt-1 text-sm text-muted">
@@ -114,7 +114,7 @@ export default async function SettingsPage() {
           </section>
         )}
 
-        <section className="rounded-2xl border border-hairline bg-paper p-4">
+        <section className="panel panel-compact">
           <form action={signOut}>
             <button type="submit" className="btn-ghost w-full justify-start">
               Sign out

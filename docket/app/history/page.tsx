@@ -69,7 +69,7 @@ export default async function HistoryPage() {
                   <div key={a.id} className="card flex items-center gap-3">
                     <ColorDot colorId={a.accentColor} size={8} />
                     <div>
-                      <p className="text-[15px]">{a.title}</p>
+                      <p className="text-[15px] font-bold">{a.title}</p>
                       <p className="text-xs text-muted">{a.className}</p>
                     </div>
                   </div>

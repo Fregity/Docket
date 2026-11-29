@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "76px 84px",
-          background: "#f7f6f1",
-          color: "#1a1a18",
+          background: "#2230f5",
+          color: "#eef0ff",
           fontFamily: "Arial, sans-serif",
         }}
       >
@@ -38,9 +38,10 @@ export default function OpenGraphImage() {
             style={{
               width: 54,
               height: 54,
-              borderRadius: 18,
-              background: "#252820",
-              color: "#f7f6f1",
+              borderRadius: "8px 22px 8px 22px",
+              background: "#ffd83d",
+              boxShadow: "5px 5px 0 #000",
+              color: "#10135c",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -56,7 +57,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 950 }}>
           <div
             style={{
-              color: "#737568",
+              color: "#cdd2ff",
               fontSize: 22,
               letterSpacing: "5px",
               textTransform: "uppercase",
@@ -67,11 +68,10 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontFamily: "Georgia, serif",
-              fontSize: 76,
-              lineHeight: 1.08,
+              fontSize: 80,
+              lineHeight: 1.04,
               letterSpacing: "-3px",
-              fontWeight: 500,
+              fontWeight: 700,
             }}
           >
             Your classes.
@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
             style={{
               marginTop: 30,
               fontSize: 28,
-              color: "#66685e",
+              color: "#cdd2ff",
             }}
           >
             A free homework planner built for students.
@@ -96,10 +96,10 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #deded5",
+            borderTop: "2px solid #4552e8",
             paddingTop: 22,
             fontSize: 22,
-            color: "#55584d",
+            color: "#cdd2ff",
           }}
         >
           <span>myduebird.com</span>

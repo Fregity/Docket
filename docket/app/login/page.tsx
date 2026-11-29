@@ -5,6 +5,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { safeRedirectPath } from "@/lib/safe-redirect";
+import { Wordmark } from "../_components/Wordmark";
 
 function LoginContent() {
   const router = useRouter();
@@ -85,7 +86,9 @@ function LoginContent() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
       <div className="w-full max-w-sm">
-        <p className="text-sm text-muted text-center mb-2">DueBird</p>
+        <div className="mb-6 flex justify-center">
+          <Wordmark href={null} size="md" />
+        </div>
         <h1 className="font-serif text-3xl text-center mb-8">
           {mode === "signin" ? "Welcome back" : "Create your account"}
         </h1>
@@ -172,15 +175,15 @@ function LoginContent() {
             </div>
           )}
 
-          {error && <p className="text-sm" style={{ color: "#9C4A32" }}>{error}</p>}
+          {error && <p className="text-sm font-bold text-danger">{error}</p>}
           {notice && <p className="text-sm text-muted">{notice}</p>}
 
           {mode === "signup" && (
             <p className="text-xs text-muted leading-relaxed">
               By creating an account, you agree to our{" "}
-              <a href="/terms" className="underline">Terms of Service</a>
+              <a href="/terms" className="link-accent">Terms of Service</a>
               {" "}and acknowledge our{" "}
-              <a href="/privacy" className="underline">Privacy Policy</a>.
+              <a href="/privacy" className="link-accent">Privacy Policy</a>.
             </p>
           )}
           {mode === "signup" && (
@@ -197,7 +200,7 @@ function LoginContent() {
         <p className="text-center text-sm text-muted mt-6">
           {mode === "signin" ? "New to DueBird?" : "Already have an account?"}{" "}
           <button
-            className="text-ink underline underline-offset-2"
+            className="link-accent"
             onClick={() => {
               if (mode === "signin") {
                 void trackEvent("signup_page_viewed");

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Wordmark } from "../_components/Wordmark";
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -13,9 +14,9 @@ export default function GetStartedPage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12 text-center onboarding-page">
       <div className="w-full max-w-lg">
-        <p className="text-sm text-muted tracking-wide mb-5">DueBird</p>
+        <Wordmark href={null} size="lg" className="mb-10" />
 
-        <h1 className="font-serif text-4xl sm:text-5xl leading-tight text-ink">
+        <h1 className="font-serif text-4xl sm:text-5xl leading-[1.05] text-ink">
           Ready to get your homework organized?
         </h1>
 
@@ -42,7 +43,7 @@ export default function GetStartedPage() {
 
         <p className="text-sm text-muted mt-8">
           Already have an account?{" "}
-          <Link href="/login" className="underline underline-offset-2 text-ink">
+          <Link href="/login" className="link-accent">
             Sign in
           </Link>
         </p>

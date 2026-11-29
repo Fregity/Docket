@@ -72,7 +72,7 @@ export default async function ClassDetailPage({
   return (
     <div className="min-h-screen pb-24">
       <header className="px-6 pt-10 pb-4 max-w-2xl mx-auto">
-        <Link href="/classes" className="text-sm text-muted">
+        <Link href="/classes" className="link-accent text-sm">
           ← All classes
         </Link>
         <div className="flex items-center gap-2 mt-3">
@@ -140,7 +140,7 @@ export default async function ClassDetailPage({
         <SectionLabel>Members</SectionLabel>
         <div className="flex flex-wrap gap-2 mb-4">
           {members.map((m, i) => (
-            <span key={i} className="text-sm text-muted px-3 py-1.5 rounded-xl bg-wash">
+            <span key={i} className="text-sm font-bold text-ink px-3 py-1.5 rounded-full bg-wash">
               {m.display_name}
             </span>
           ))}

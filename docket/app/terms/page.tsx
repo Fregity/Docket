@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import { Wordmark } from "../_components/Wordmark";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="min-h-screen px-6 py-12">
+      <div className="mx-auto mb-10 w-full max-w-3xl">
+        <Wordmark href={null} size="sm" />
+      </div>
       <article className="legal-document mx-auto w-full max-w-3xl">
         <h1>Terms of Service</h1>
         <p>Last updated: November 6, 2026</p>

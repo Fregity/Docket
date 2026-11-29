@@ -233,7 +233,7 @@ export default async function AdminPage() {
             </p>
           </div>
 
-          <div className="text-xs text-muted border border-hairline rounded-full px-3 py-2 w-fit">
+          <div className="pill-accent w-fit">
             ADMIN DASHBOARD
           </div>
         </header>
@@ -248,7 +248,7 @@ export default async function AdminPage() {
             {platformStats.map((stat, index) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-hairline bg-paper p-5 sm:p-6 relative overflow-hidden"
+                className="panel p-5 sm:p-6 relative overflow-hidden"
               >
                 <div className="flex items-center justify-between mb-7">
                   <span className="text-sm text-muted">{stat.label}</span>
@@ -268,10 +268,10 @@ export default async function AdminPage() {
                 <div
                   className={`absolute bottom-0 left-0 right-0 h-1 ${
                     index === 0
-                      ? "bg-ink"
+                      ? "bg-[rgb(var(--accent))]"
                       : index === 1
-                        ? "bg-ink/50"
-                        : "bg-ink/25"
+                        ? "bg-[rgb(var(--accent)/0.6)]"
+                        : "bg-[rgb(var(--accent)/0.3)]"
                   }`}
                 />
               </div>
@@ -289,7 +289,7 @@ export default async function AdminPage() {
             {engagementStats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-hairline bg-paper p-5"
+                className="panel"
               >
                 <p className="text-xs text-muted">{stat.label}</p>
                 <p className="font-serif text-3xl mt-3 tabular-nums">
@@ -315,7 +315,7 @@ export default async function AdminPage() {
             {retentionStats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-hairline bg-paper p-5"
+                className="panel"
               >
                 <p className="text-xs text-muted">{stat.label} retention</p>
 
@@ -367,7 +367,7 @@ export default async function AdminPage() {
             ].map((stat) => (
                <div
                 key={stat.label}
-                className="rounded-2xl border border-hairline bg-paper p-5"
+                className="panel"
               >
                 <p className="text-xs text-muted">{stat.label}</p>
                 <p className="font-serif text-3xl mt-3 tabular-nums">
@@ -389,7 +389,7 @@ export default async function AdminPage() {
             <span className="text-xs text-muted">All-time counts</span>
           </div>
 
-          <div className="rounded-2xl border border-hairline bg-paper divide-y divide-hairline">
+          <div className="panel panel-flush divide-y divide-hairline overflow-hidden">
             {activityStats.map((stat) => (
               <div
                 key={stat.label}

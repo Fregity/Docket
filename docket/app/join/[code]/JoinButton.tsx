@@ -30,7 +30,7 @@ export function JoinButton({ code }: { code: string }) {
       <button className="btn-primary" onClick={handleJoin} disabled={pending}>
         {pending ? "Joining…" : "Join class"}
       </button>
-      {error && <p className="text-sm" style={{ color: "#9C4A32" }}>{error}</p>}
+      {error && <p className="text-sm font-bold text-danger">{error}</p>}
     </div>
   );
 }

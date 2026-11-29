@@ -2,30 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  DueBird design tokens
+  Same palette as the landing page: cobalt, deep navy, periwinkle paper,
+  canary yellow. Variable names are unchanged so every existing component
+  (including ones styled with Tailwind's bg-paper / text-ink / border-hairline)
+  picks up the new look automatically.
+
+  --paper  page background (periwinkle in light, cobalt in dark)
+  --card   raised surfaces: cards, panels, inputs
+  --edge   hard offset shadows and sticker outlines
+*/
 :root {
-  --paper: 255 255 255;
-  --ink: 28 28 26;
-  --muted: 107 107 99;
-  --faint: 155 155 144;
-  --hairline: 232 230 223;
-  --wash: 250 250 247;
-  --danger: 156 74 50;
-  --accent: 242 190 45;
-  --accent-ink: 90 60 0;
-  --accent-soft: 255 244 196;
+  /* brand colours as raw channels */
+  --cobalt: 34 48 245;
+  --deep: 16 19 92;
+  --canary: 255 216 61;
+  --coral: 255 90 60;
+
+  /* light theme */
+  --paper: 238 240 255;
+  --card: 255 255 255;
+  --ink: 16 19 92;
+  --muted: 67 72 146;
+  --faint: 90 96 170;
+  --hairline: 196 201 243;
+  --wash: 224 227 255;
+  --danger: 184 52 26;
+  --accent: 255 216 61;
+  --accent-ink: 16 19 92;
+  --accent-soft: 255 243 176;
+
+  --edge: 16 19 92;
+  --btn-border: rgb(16 19 92);
+  --title-shadow: 255 216 61;
+  --focus: 34 48 245;
+  --underline: 34 48 245;
+
+  --display: var(--font-landing-display), "Arial Black", Impact, sans-serif;
+  --body: var(--font-landing-body), "Helvetica Neue", Arial, sans-serif;
 }
 
 .dark {
-  --paper: 26 26 24;
-  --ink: 243 242 237;
-  --muted: 166 164 154;
-  --faint: 120 118 108;
-  --hairline: 51 51 48;
-  --wash: 35 35 32;
-  --danger: 224 132 106;
-  --accent: 232 180 50;
-  --accent-ink: 255 236 160;
-  --accent-soft: 55 45 15;
+  --paper: 34 48 245;
+  --card: 16 19 92;
+  --ink: 238 240 255;
+  --muted: 205 210 255;
+  --faint: 194 200 255;
+  --hairline: 69 82 232;
+  --wash: 30 36 150;
+  --danger: 255 188 169;
+  --accent: 255 216 61;
+  --accent-ink: 255 232 120;
+  --accent-soft: 43 46 150;
+
+  --edge: 0 0 0;
+  --btn-border: transparent;
+  --title-shadow: 0 0 0;
+  --focus: 255 216 61;
+  --underline: 255 216 61;
 }
 
 @layer base {
@@ -46,14 +81,23 @@
     @apply bg-paper text-ink antialiased;
     min-height: 100dvh;
     overflow-x: clip;
-    font-family: var(--font-geist-sans), Arial, sans-serif;
-    font-weight: 450;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.45;
   }
 
+  /* Dela Gothic One only ships one weight, so never fake a bold. */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-geist-sans), Arial, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-family: var(--display);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    letter-spacing: -0.02em;
+  }
+
+  /* Page titles get the landing page's hard offset shadow, scaled to type size. */
+  h1 {
+    text-shadow: 0.06em 0.06em 0 rgb(var(--title-shadow));
   }
 
   button,
@@ -76,12 +120,12 @@
   }
 
   ::selection {
-    background: rgb(var(--ink));
-    color: rgb(var(--paper));
+    background: rgb(var(--canary));
+    color: rgb(var(--deep));
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--ink));
+    outline: 3px solid rgb(var(--focus));
     outline-offset: 3px;
   }
 
@@ -97,38 +141,45 @@
   }
 }
 
- 
 /* Consistent typography across the app */
+.font-sans {
+  font-family: var(--body) !important;
+}
+
 .font-serif {
-  font-family: var(--font-geist-sans), Arial, sans-serif !important;
-  letter-spacing: -0.025em;
+  font-family: var(--display) !important;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  letter-spacing: -0.02em;
 }
 
 /* Legal pages */
 .legal-document {
   color: rgb(var(--ink));
-  font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 450;
-  line-height: 1.75;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .legal-document h1 {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 750;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .legal-document h2 {
-  margin: 2.25rem 0 0.65rem;
-  font-size: 1.25rem;
-  font-weight: 700;
+  margin: 2.5rem 0 0.65rem;
+  font-size: 1.375rem;
+  line-height: 1.15;
 }
 
 .legal-document h3 {
   margin: 1.5rem 0 0.5rem;
+  font-family: var(--body);
+  font-size: 1.0625rem;
   font-weight: 700;
+  letter-spacing: 0;
 }
 
 .legal-document p,
@@ -149,44 +200,214 @@
   margin: 0.35rem 0;
 }
 
+.legal-document a {
+  color: rgb(var(--ink));
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--underline));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 @layer components {
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-[15px] font-medium;
+  /* Buttons: canary sticker for the main action, outlined for the rest. */
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 8px 20px 8px 20px;
+    padding: 0.75rem 1.25rem;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
     transition:
       background-color 150ms ease,
       color 150ms ease,
       border-color 150ms ease,
       opacity 150ms ease,
-      transform 150ms ease,
+      transform 250ms cubic-bezier(0.3, 1.6, 0.5, 1),
       box-shadow 150ms ease;
   }
 
-  .btn:active:not(:disabled) {
-    transform: scale(0.98);
+  .btn:disabled,
+  .btn-primary:disabled,
+  .btn-secondary:disabled,
+  .btn-ghost:disabled {
+    opacity: 0.6;
   }
 
   .btn-primary {
-    @apply btn bg-ink text-paper hover:opacity-90;
+    border-color: var(--btn-border);
+    background: rgb(var(--canary));
+    color: rgb(var(--deep));
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    box-shadow: 3px 3px 0 rgb(var(--edge));
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: translate(-1px, -2px) rotate(-0.75deg);
+    box-shadow: 5px 6px 0 rgb(var(--edge));
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .btn-primary:disabled {
+    box-shadow: none;
   }
 
   .btn-secondary {
-    @apply btn border border-hairline bg-transparent text-ink hover:bg-wash;
+    border-color: rgb(var(--ink));
+    background: transparent;
+    color: rgb(var(--ink));
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: rgb(var(--wash));
+  }
+
+  .btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   .btn-ghost {
-    @apply btn bg-transparent text-muted hover:text-ink;
+    background: transparent;
+    color: rgb(var(--muted));
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    color: rgb(var(--ink));
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--underline));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Raised surfaces share the landing page's hard offset shadow. */
+  .card,
+  .panel {
+    min-width: 0;
+    border: 2px solid rgb(var(--edge));
+    background: rgb(var(--card));
+    color: rgb(var(--ink));
+    box-shadow: 3px 3px 0 rgb(var(--edge));
   }
 
   .card {
-    @apply min-w-0 rounded-xl border border-hairline bg-paper p-4;
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .panel {
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+
+  .panel-compact {
+    padding: 1rem;
+  }
+
+  .panel-flush {
+    padding: 0;
   }
 
   .input {
-    @apply min-h-11 w-full rounded-xl border border-hairline bg-paper px-4 py-3 text-[16px] text-ink placeholder:text-faint focus:outline-none focus:ring-2 focus:ring-ink/20;
+    min-height: 2.75rem;
+    width: 100%;
+    border: 2px solid rgb(var(--edge));
+    border-radius: 10px;
+    background: rgb(var(--card));
+    padding: 0.75rem 1rem;
+    color: rgb(var(--ink));
+    font-size: 16px;
+  }
+
+  .input::placeholder {
+    color: rgb(var(--faint));
+  }
+
+  .input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(var(--focus));
   }
 
   .label {
-    @apply mb-1.5 block text-sm text-muted;
+    display: block;
+    margin-bottom: 0.375rem;
+    color: rgb(var(--muted));
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  /* Text link with the landing page's canary underline. */
+  .link-accent {
+    color: rgb(var(--ink));
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--underline));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .pill-accent {
+    display: inline-block;
+    border-radius: 999px;
+    background: rgb(var(--canary));
+    padding: 0.4rem 0.9rem;
+    color: rgb(var(--deep));
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* Logo + wordmark, same treatment as the landing page header. */
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgb(var(--ink));
+    font-family: var(--display);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    text-shadow: none;
+  }
+
+  .wordmark-sm {
+    font-size: 1.125rem;
+  }
+
+  .wordmark-md {
+    font-size: 1.5rem;
+  }
+
+  .wordmark-lg {
+    gap: 0.65rem;
+    font-size: 2rem;
+  }
+
+  .wordmark-logo {
+    display: block;
+    flex: none;
+    object-fit: contain;
+    filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+      drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+  }
+
+  .wordmark-sm .wordmark-logo {
+    filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff)
+      drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
   }
 
   .page-container {

@@ -55,13 +55,13 @@ export default function NewClassPage() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="new-class-title"
-        className="modal-panel-enter my-auto max-h-[calc(100dvh_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl border border-hairline bg-paper px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 shadow-xl sm:rounded-2xl sm:p-8"
+        className="modal-panel-enter my-auto max-h-[calc(100dvh_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl border-2 border-[rgb(var(--edge))] bg-[rgb(var(--card))] px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 shadow-[6px_6px_0_rgb(var(--edge))] sm:rounded-2xl sm:p-8"
       >
         <button
           type="button"
           onClick={dismiss}
           disabled={pending}
-          className="mb-3 inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-2"
+          className="link-accent mb-3 inline-flex min-h-11 items-center text-sm"
         >
           ← Back
         </button>
@@ -115,7 +115,7 @@ export default function NewClassPage() {
           </div>
         </div>
 
-        {error && <p className="text-sm text-danger">{error}</p>}
+        {error && <p className="text-sm font-bold text-danger">{error}</p>}
 
         <button type="submit" className="btn-primary mt-3" disabled={pending}>
           {pending ? "Creating…" : "Create class"}

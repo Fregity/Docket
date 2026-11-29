@@ -4,6 +4,7 @@ import { useState, useTransition, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { joinClassByCode } from "@/lib/actions/classes";
+import { Wordmark } from "../_components/Wordmark";
 
 // 1. Separate the logic using useSearchParams into its own component
 function OnboardingContent() {
@@ -34,7 +35,7 @@ function OnboardingContent() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <p className="text-sm text-muted mb-2">DueBird</p>
+      <Wordmark href={null} size="md" className="mb-6" />
       <h1 className="font-serif text-3xl mb-8 max-w-xs">Let&rsquo;s get your classes set up.</h1>
 
       {!showJoin ? (
@@ -62,7 +63,7 @@ function OnboardingContent() {
             maxLength={6}
             autoFocus
           />
-          {error && <p className="text-sm" style={{ color: "#9C4A32" }}>{error}</p>}
+          {error && <p className="text-sm font-bold text-danger">{error}</p>}
           <button type="submit" className="btn-primary" disabled={pending}>
             {pending ? "Joining…" : "Join class"}
           </button>
@@ -80,7 +81,7 @@ export default function OnboardingPage() {
   return (
     <Suspense fallback={
       <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <p className="text-sm text-muted mb-2">DueBird</p>
+        <Wordmark href={null} size="md" className="mb-6" />
         <h1 className="font-serif text-3xl mb-8 max-w-xs">Loading onboarding...</h1>
       </main>
     }>

@@ -1,9 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Dela_Gothic_One, Familjen_Grotesk } from "next/font/google";
 import { ThemeSync } from "@/components/ThemeSync";
 import { OnboardingTransitions } from "@/components/OnboardingTransitions";
 import "./globals.css";
+
+// Same faces and CSS variable names as the landing page, loaded app-wide.
+const displayFont = Dela_Gothic_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-landing-display",
+  display: "swap",
+});
+
+const bodyFont = Familjen_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-landing-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://myduebird.com"),
@@ -49,8 +65,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F6F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A1A18" },
+    { media: "(prefers-color-scheme: light)", color: "#EEF0FF" },
+    { media: "(prefers-color-scheme: dark)", color: "#2230F5" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -74,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${displayFont.variable} ${bodyFont.variable}`}
       suppressHydrationWarning
     >
       <head>

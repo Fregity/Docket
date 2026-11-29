@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { JoinButton } from "./JoinButton";
+import { Wordmark } from "../../_components/Wordmark";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +40,7 @@ export default async function JoinPage({ params }: { params: Promise<{ code: str
   if (!user) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <p className="text-sm text-muted mb-2">DueBird</p>
+        <Wordmark href={null} size="md" className="mb-6" />
         <h1 className="font-serif text-3xl mb-2">You&rsquo;re invited to a class</h1>
         <p className="text-muted text-[15px] mb-8">
           Sign in to see which class it is and join.
@@ -77,7 +78,7 @@ export default async function JoinPage({ params }: { params: Promise<{ code: str
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <p className="text-sm text-muted mb-2">DueBird</p>
+      <Wordmark href={null} size="md" className="mb-6" />
       <h1 className="font-serif text-3xl mb-2">Join {preview.name}?</h1>
       <p className="text-muted text-[15px] mb-8">
         {preview.member_count > 0

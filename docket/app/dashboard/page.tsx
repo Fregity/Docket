@@ -10,6 +10,7 @@ import { DashboardAssignments } from "@/components/DashboardAssignments";
 import { DashboardInstallPrompt } from "@/components/DashboardInstallPrompt";
 import { PushNotificationSettings } from "@/components/PushNotificationSettings";
 import { DashboardOnboarding } from "@/components/DashboardOnboarding";
+import { Wordmark } from "../_components/Wordmark";
 
 export const dynamic = "force-dynamic";
 
@@ -103,6 +104,7 @@ export default async function DashboardPage() {
       <TrackPageView eventName="dashboard_returned" />
 
       <header className="page-container pt-7 pb-4 sm:pt-10">
+        <Wordmark href={null} size="sm" className="mb-5" />
         <Greeting firstName={firstName} />
         {profile?.onboarding_completed !== false && (
           <>
@@ -139,10 +141,10 @@ export default async function DashboardPage() {
             )}
 
             <div className="mb-3 mt-8 flex items-center justify-between gap-3">
-              <h3 className="font-serif text-lg text-ink">My classes</h3>
+              <h3 className="font-serif text-xl text-ink">My classes</h3>
               <Link
                 href="/onboarding?intent=join"
-                className="min-h-11 inline-flex items-center text-sm text-muted underline underline-offset-2"
+                className="link-accent min-h-11 inline-flex items-center text-sm"
               >
                 Join a class
               </Link>
@@ -152,7 +154,7 @@ export default async function DashboardPage() {
 
             <Link
               href="/classes/new?returnTo=%2Fdashboard"
-              className="mt-3 inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-2"
+              className="link-accent mt-3 inline-flex min-h-11 items-center text-sm"
             >
               + New class
             </Link>
