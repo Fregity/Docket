@@ -24,7 +24,7 @@ const bodyFont = Familjen_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://myduebird.com"),
   title: {
-    default: "DueBird — Free Homework Planner for Students",
+    default: "DueBird | Free Homework Planner for Students",
     template: "%s | DueBird",
   },
   description:
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "DueBird",
-    title: "DueBird — Free Homework Planner for Students",
+    title: "DueBird | Free Homework Planner for Students",
     description:
       "Organize classes, homework assignments, and due dates in one place with a free planner built for students.",
     url: "https://myduebird.com",
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "DueBird — Free Homework Planner for Students",
+        alt: "DueBird | Free Homework Planner for Students",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DueBird — Free Homework Planner for Students",
+    title: "DueBird | Free Homework Planner for Students",
     description:
       "Organize classes, homework assignments, and due dates in one place with a free planner built for students.",
     images: ["/opengraph-image"],
