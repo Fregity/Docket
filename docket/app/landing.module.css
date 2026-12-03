@@ -52,6 +52,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
   font-family: var(--display);
   font-size: 1.5rem;
   text-decoration: none;
@@ -59,6 +61,7 @@
 }
 
 .logo {
+  flex: none;
   width: 46px;
   height: 46px;
   filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
@@ -67,8 +70,10 @@
 
 .nav {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 18px;
+  white-space: nowrap;
 }
 
 .login {
@@ -245,5 +250,53 @@
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* header: phones */
+@media (max-width: 720px) {
+  .header {
+    gap: 12px;
+  }
+
+  .wordmark {
+    gap: 8px;
+    font-size: 1.2rem;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav {
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+
+  .signup {
+    padding: 7px 13px;
+  }
+}
+
+/* header: very small phones */
+@media (max-width: 380px) {
+  .wordmark {
+    gap: 6px;
+    font-size: 1.05rem;
+  }
+
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav {
+    gap: 10px;
+    font-size: 0.875rem;
+  }
+
+  .signup {
+    padding: 6px 11px;
   }
 }
