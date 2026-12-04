@@ -72,6 +72,12 @@ export default async function AdminPage() {
       admin.rpc("admin_engagement_metrics").maybeSingle(),
     ]);
 
+  console.log("Admin RPC results:", {
+    counts: countsResponse,
+    analytics: analyticsResponse,
+    engagement: engagementResponse,
+  });
+
 
   if (countsResponse.error) {
     console.error("admin_counts RPC error:", countsResponse.error);
