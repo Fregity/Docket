@@ -1,4 +1,4 @@
-
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -63,12 +63,13 @@ export default async function AdminPage() {
       </main>
     );
   }
+  const admin = createAdminClient();
 
   const [countsResponse, analyticsResponse, engagementResponse] =
     await Promise.all([
-      supabase.rpc("admin_counts").maybeSingle(),
-      supabase.rpc("admin_analytics").maybeSingle(),
-      supabase.rpc("admin_engagement_metrics").maybeSingle(),
+      admin.rpc("admin_counts").maybeSingle(),
+      admin.rpc("admin_analytics").maybeSingle(),
+      admin.rpc("admin_engagement_metrics").maybeSingle(),
     ]);
 
 
