@@ -67,9 +67,9 @@ export default async function AdminPage() {
 
   const [countsResponse, analyticsResponse, engagementResponse] =
     await Promise.all([
-      admin.rpc("admin_counts").maybeSingle(),
-      admin.rpc("admin_analytics").maybeSingle(),
-      admin.rpc("admin_engagement_metrics").maybeSingle(),
+      admin.rpc("admin_counts", { p_admin_id: user.id }).maybeSingle(),
+      admin.rpc("admin_analytics", { p_admin_id: user.id }).maybeSingle(),
+      admin.rpc("admin_engagement_metrics", { p_admin_id: user.id }).maybeSingle(),
     ]);
 
   console.log("Admin RPC results:", {
