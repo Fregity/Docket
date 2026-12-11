@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 // 1. Change the import to use isRedirectError
-import { isRedirectError } from "next/dist/client/components/redirect";
+import { unstable_rethrow } from "next/navigation";
 import { joinClassByCode } from "@/lib/actions/classes";
 
 export function JoinButton({ code }: { code: string }) {
@@ -15,11 +15,7 @@ export function JoinButton({ code }: { code: string }) {
       try {
         await joinClassByCode(code, true);
       } catch (err) {
-        // 2. Use isRedirectError to let the redirect signal propagate
-        if (isRedirectError(err)) {
-          throw err;
-        }
-        
+        unstable_rethrow(err);
         setError(err instanceof Error ? err.message : "Something went wrong.");
       }
     });
