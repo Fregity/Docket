@@ -86,7 +86,7 @@ export default function LandingPage() {
           <Link href="/login" className={styles.login}>
             Log in
           </Link>
-          <Link href="/get-started" className={styles.signup}>
+          <Link href="/login?mode=signup" className={styles.signup}>
             Sign up
           </Link>
         </nav>
