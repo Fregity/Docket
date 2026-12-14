@@ -1,4 +1,3 @@
-
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
@@ -19,7 +18,7 @@ export default async function OpenGraphImage() {
     throw new Error("Unable to load DueBird logo");
   }
 
-  const logo = await logoResponse.arrayBuffer();
+  const logo = `data:image/png;base64,${Buffer.from(await logoResponse.arrayBuffer()).toString("base64")}`;
 
   return new ImageResponse(
     (
