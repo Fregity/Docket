@@ -109,6 +109,16 @@ export default function LandingPage() {
       <LandingClothesline />
 
       <section className={styles.cta}>
+
+        <div className={styles.actions}>
+          <Link href="/login?mode=signup" className={styles.primary}>
+            Create your free account
+          </Link>
+          <Link href="/login" className={styles.secondary}>
+            Join a class
+          </Link>
+        </div>
+
         <div>
           <p className={styles.description}>
             One shared assignment list for your class. Add work once, and
@@ -117,15 +127,6 @@ export default function LandingPage() {
           <p className={styles.footnote}>
             No more digging through the group chat.
           </p>
-        </div>
-
-        <div className={styles.actions}>
-          <Link href="/login" className={styles.secondary}>
-            Join another class
-          </Link>
-          <Link href="/get-started" className={styles.primary}>
-            Create your free account
-          </Link>
         </div>
       </section>
 
