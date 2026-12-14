@@ -68,17 +68,17 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontSize: 80,
               lineHeight: 1.04,
               letterSpacing: "-3px",
               fontWeight: 700,
             }}
           >
-            Your classes.
-            <br />
-            Your assignments.
-            <br />
-            All in one place.
+            <span>Your classes.</span>
+            <span>Your assignments.</span>
+            <span>All in one place.</span>
           </div>
           <div
             style={{
